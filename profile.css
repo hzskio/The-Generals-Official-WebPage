@@ -1,0 +1,731 @@
+/* ==========================================
+   CSS VARIABLES
+========================================== */
+
+:root{
+    --primary:#0B2E6D;
+    --secondary:#143E8F;
+    --accent:#1E56C5;
+
+    --white:#ffffff;
+    --light:#f5f7fb;
+    --gray:#d6d6d6;
+    --dark:#111111;
+
+    --shadow:0 18px 45px rgba(0,0,0,.16);
+    --radius:20px;
+    --transition:.35s ease;
+    --max-width:1200px;
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Times New Roman",serif;
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+img{
+    display:block;
+    width:100%;
+}
+
+a{
+    text-decoration:none;
+}
+
+
+/* ==========================================
+   PROFILE HEADER
+========================================== */
+
+.profile-header{
+    background:linear-gradient(
+        135deg,
+        #071d47,
+        var(--primary)
+    );
+    color:var(--white);
+    padding:18px 7%;
+    box-shadow:0 6px 20px rgba(0,0,0,.18);
+}
+
+.header-container{
+    max-width:var(--max-width);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.back-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:11px 22px;
+    border:1px solid rgba(255,255,255,.65);
+    border-radius:50px;
+    color:var(--white);
+    font-weight:bold;
+    transition:var(--transition);
+}
+
+.back-button:hover{
+    background:var(--white);
+    color:var(--primary);
+    transform:translateX(-4px);
+}
+
+.header-brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-align:right;
+}
+
+.header-logo{
+    width:64px;
+    height:64px;
+    object-fit:contain;
+}
+
+.header-brand h1{
+    font-size:24px;
+    letter-spacing:1px;
+    line-height:1.2;
+}
+
+.header-brand p{
+    color:#d8e4ff;
+    font-size:14px;
+}
+
+
+/* ==========================================
+   PROFILE HERO
+========================================== */
+
+.profile-hero{
+    position:relative;
+    padding:90px 7%;
+    background:
+        linear-gradient(
+            rgba(245,247,251,.96),
+            rgba(245,247,251,.96)
+        );
+    overflow:hidden;
+}
+
+.profile-hero::before{
+    content:"";
+    position:absolute;
+    top:-170px;
+    right:-170px;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    background:rgba(11,46,109,.06);
+}
+
+.profile-hero::after{
+    content:"";
+    position:absolute;
+    bottom:-220px;
+    left:-220px;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(20, 56, 129, 0.05);
+}
+
+.profile-container{
+    max-width:var(--max-width);
+    margin:auto;
+    display:grid;
+    grid-template-columns:420px 1fr;
+    gap:70px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+
+/* ==========================================
+   CANDIDATE IMAGE
+========================================== */
+
+.candidate-image{
+    position:relative;
+    height:540px;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:#e5eaf3;
+    box-shadow:var(--shadow);
+    border:8px solid var(--white);
+}
+
+.candidate-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(11,46,109,.28),
+        transparent 45%
+    );
+    pointer-events:none;
+}
+
+.candidate-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+    transition:transform .6s ease;
+}
+
+.candidate-image:hover img{
+    transform:scale(1.04);
+}
+
+
+/* ==========================================
+   CANDIDATE INFORMATION
+========================================== */
+
+.candidate-information{
+    max-width:700px;
+}
+
+.candidate-position{
+    display:inline-block;
+    margin-bottom:18px;
+    padding:8px 18px;
+    border-radius:50px;
+    background:var(--primary);
+    color:var(--white);
+    font-weight:bold;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    font-size:14px;
+}
+
+.candidate-information h2{
+    color:var(--primary);
+    font-size:52px;
+    line-height:1.15;
+    margin-bottom:22px;
+}
+
+.candidate-tagline{
+    position:relative;
+    padding-left:24px;
+    color:#434343;
+    font-size:22px;
+    font-style:italic;
+    line-height:1.7;
+    margin-bottom:38px;
+}
+
+.candidate-tagline::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:4px;
+    width:5px;
+    height:calc(100% - 8px);
+    border-radius:20px;
+    background:var(--accent);
+}
+
+
+/* ==========================================
+   AGE AND SECTION
+========================================== */
+
+.information-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+    margin-bottom:35px;
+}
+
+.info-card{
+    background:var(--white);
+    padding:24px;
+    border-radius:16px;
+    box-shadow:0 12px 28px rgba(0,0,0,.09);
+    border-left:5px solid var(--primary);
+}
+
+.info-card h4{
+    color:var(--secondary);
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    margin-bottom:7px;
+}
+
+.info-card p{
+    color:#333;
+    font-size:18px;
+    font-weight:bold;
+}
+
+
+/* ==========================================
+   SOCIAL MEDIA BUTTONS
+========================================== */
+
+.social-media{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.social-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:155px;
+    padding:13px 28px;
+    border-radius:50px;
+    font-weight:bold;
+    transition:var(--transition);
+    border:2px solid var(--primary);
+}
+
+.social-button.facebook{
+    background:var(--primary);
+    color:var(--white);
+}
+
+.social-button.instagram{
+    background:transparent;
+    color:var(--primary);
+}
+
+.social-button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(11,46,109,.22);
+}
+
+.social-button.facebook:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+}
+
+.social-button.instagram:hover{
+    background:var(--primary);
+    color:var(--white);
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.back-button:focus-visible,
+.social-button:focus-visible{
+    outline:3px solid rgba(30,86,197,.4);
+    outline-offset:4px;
+}
+
+
+/* ==========================================
+   PROFILE HERO RESPONSIVE
+========================================== */
+
+@media screen and (max-width:950px){
+
+    .profile-container{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .candidate-image{
+        width:100%;
+        max-width:470px;
+        height:570px;
+        margin:auto;
+    }
+
+    .candidate-information{
+        max-width:750px;
+        margin:auto;
+        text-align:center;
+    }
+
+    .candidate-tagline{
+        text-align:left;
+    }
+
+    .social-media{
+        justify-content:center;
+    }
+
+}
+
+@media screen and (max-width:650px){
+
+    .profile-header{
+        padding:15px 5%;
+    }
+
+    .header-container{
+        flex-direction:column-reverse;
+        gap:18px;
+    }
+
+    .header-brand{
+        text-align:left;
+        align-self:flex-start;
+    }
+
+    .back-button{
+        width:100%;
+    }
+
+    .profile-hero{
+        padding:70px 5%;
+    }
+
+    .candidate-image{
+        height:500px;
+    }
+
+    .candidate-information h2{
+        font-size:39px;
+    }
+
+    .candidate-tagline{
+        font-size:19px;
+    }
+
+    .information-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media screen and (max-width:430px){
+
+    .header-logo{
+        width:54px;
+        height:54px;
+    }
+
+    .header-brand h1{
+        font-size:20px;
+    }
+
+    .candidate-image{
+        height:420px;
+        border-width:6px;
+    }
+
+    .candidate-information h2{
+        font-size:32px;
+    }
+
+    .candidate-position{
+        font-size:12px;
+    }
+
+    .social-button{
+        width:100%;
+    }
+
+}
+/* ==========================================
+   CREDENTIALS SECTION
+========================================== */
+
+.credentials-section{
+    padding:90px 7%;
+    background:var(--white);
+}
+
+.credentials-container{
+    max-width:var(--max-width);
+    margin:auto;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-label{
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.section-heading h2{
+    font-size:42px;
+    color:var(--primary);
+    margin-bottom:18px;
+}
+
+.section-divider{
+    width:90px;
+    height:4px;
+    margin:auto;
+    border-radius:50px;
+    background:var(--accent);
+}
+
+
+/* ==========================================
+   CREDENTIAL BUTTON
+========================================== */
+
+.credential-button-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.credential-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px 42px;
+    border-radius:50px;
+    background:var(--primary);
+    color:var(--white);
+    font-size:18px;
+    font-weight:bold;
+    transition:var(--transition);
+    box-shadow:var(--shadow);
+}
+
+.credential-button:hover{
+    background:var(--accent);
+    transform:translateY(-5px);
+}
+
+
+/* ==========================================
+   CREDENTIAL GALLERY
+========================================== */
+
+.credential-gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+.credential-card{
+    background:var(--white);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+
+.credential-card:hover{
+    transform:translateY(-10px);
+}
+
+.credential-card img{
+    width:100%;
+    height:360px;
+    object-fit:cover;
+    object-position:center;
+}
+
+.credential-card-content{
+    padding:22px;
+    text-align:center;
+}
+
+.credential-card-content h3{
+    color:var(--primary);
+    font-size:24px;
+}
+
+
+/* ==========================================
+   BOTTOM NAVIGATION
+========================================== */
+
+.bottom-navigation{
+    padding:40px 7% 70px;
+    background:var(--light);
+    display:flex;
+    justify-content:center;
+}
+
+.bottom-back-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px 35px;
+    border-radius:50px;
+    background:var(--primary);
+    color:var(--white);
+    font-weight:bold;
+    transition:var(--transition);
+}
+
+.bottom-back-button:hover{
+    background:var(--accent);
+    transform:translateY(-4px);
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.profile-footer{
+    background:linear-gradient(
+        135deg,
+        #071d47,
+        var(--primary)
+    );
+    color:var(--white);
+    padding:70px 7% 40px;
+    text-align:center;
+}
+
+.footer-container{
+    max-width:800px;
+    margin:auto;
+}
+
+.footer-logo{
+    width:90px;
+    margin:0 auto 20px;
+}
+
+.profile-footer h2{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.footer-subtitle{
+    color:#dce7ff;
+    margin-bottom:25px;
+}
+
+.footer-divider{
+    width:80px;
+    height:2px;
+    margin:0 auto 25px;
+    background:rgba(255,255,255,.6);
+}
+
+.footer-credit{
+    margin-bottom:8px;
+}
+
+.footer-copyright{
+    color:#c8d4f2;
+    font-size:15px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media screen and (max-width:950px){
+
+    .credential-gallery{
+        grid-template-columns:1fr;
+    }
+
+    .credential-card{
+        max-width:550px;
+        width:100%;
+        margin:auto;
+    }
+
+}
+
+@media screen and (max-width:650px){
+
+    .credentials-section{
+        padding:70px 5%;
+    }
+
+    .section-heading h2{
+        font-size:34px;
+    }
+
+    .credential-button{
+        width:100%;
+        text-align:center;
+    }
+
+    .credential-card img{
+        height:300px;
+    }
+
+    .bottom-navigation{
+        padding:35px 5% 60px;
+    }
+
+    .bottom-back-button{
+        width:100%;
+    }
+
+}
+
+@media screen and (max-width:430px){
+
+    .section-heading h2{
+        font-size:28px;
+    }
+
+    .credential-card img{
+        height:240px;
+    }
+
+    .credential-card-content h3{
+        font-size:20px;
+    }
+
+    .profile-footer{
+        padding:60px 5% 35px;
+    }
+
+    .profile-footer h2{
+        font-size:26px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.credential-button:focus-visible,
+.bottom-back-button:focus-visible{
+    outline:3px solid rgba(30,86,197,.35);
+    outline-offset:4px;
+}
